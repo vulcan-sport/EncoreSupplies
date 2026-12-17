@@ -32,7 +32,7 @@ window.ENCORE_DATA = {
       pathway: 'High-Speed Litho Offset & Dedicated Die-Cut',
       proofing: 'Retained CAD dielines & multi-SKU artwork proofing',
       tooling: 'Bespoke precision rotary & flatbed dies retained on file',
-      logistics: 'Split pallet dispatch & UK bonded call-off storage',
+      logistics: 'Split pallet dispatch & coordinated UK/EU direct freight',
       qa: 'Inline optical inspection, transit drop-test & batch traceability',
       summary:
         'Built for scaling DTC brands, regional stockists, and seasonal gifting lines balancing strong unit economics with consistent repeat quality.',
@@ -60,7 +60,7 @@ window.ENCORE_DATA = {
       pathway: 'Dedicated Mill Allocation & Global Multi-Site Production',
       proofing: 'Dedicated packaging engineering & global colour governance',
       tooling: 'Dual-site failover tooling with annual capacity reservation',
-      logistics: 'Global freight management, VMI & flexible buffer stock',
+      logistics: 'Global freight management, multi-site delivery & scheduled runs',
       qa: 'Dedicated technical account team, SLA guarantees & ESG reporting',
       summary:
         'Turnkey consolidation for international beverage groups, major food manufacturers, and multi-brand conglomerates seeking resilience and cost leadership.',
@@ -336,11 +336,11 @@ window.ENCORE_DATA = {
       specHighlight: 'Heavy-Duty Export Grade',
       materials: 'Heavy-duty B, C, and BC double-wall kraft liners with high ECT/BCT compression ratings',
       finishes: ['2–4 Colour High-Contrast Flexo', 'Automated Case-Erector Scoring', 'Moisture-Resistant Export Liners', 'Pallet-Optimised Footprint Geometry'],
-      compliance: 'ISO 9001:2015 · ISTA Transit Certified · Flexible Pallet Call-Off Warehousing',
+      compliance: 'ISO 9001:2015 · ISTA Transit Certified · Direct UK & Global Freight',
       specs: [
         { label: 'Compression Rating', value: 'Custom ECT 32 to heavy-duty BC-flute export grade' },
         { label: 'Pallet Efficiency', value: 'CAD-optimised for UK/Euro standard pallet ti-hi' },
-        { label: 'Stock Holding', value: 'Flexible UK warehouse call-off on contract runs' },
+        { label: 'Dispatch Model', value: 'Scheduled palletised delivery direct to your facility' },
         { label: 'Automation Ready', value: 'Consistent crease tolerances for robotic case packers' },
       ],
     },
@@ -390,7 +390,7 @@ window.ENCORE_DATA = {
       deliverables: [
         'Full structural CAD dielines & transit vibration proofing',
         'Multi-SKU foil stamping across core & cask-strength editions',
-        'Split call-off warehousing into Scottish bottling facility',
+        'Scheduled split deliveries direct into Scottish bottling facility',
       ],
       productId: 'whiskey-cylinder-tube',
     },
@@ -416,7 +416,7 @@ window.ENCORE_DATA = {
       deliverables: [
         '4-pack retail carriers, 12-pack gift cases & 24-can trade trays',
         'Condensation-tested aqueous varnish with metallic copper line detail',
-        'Coordinated buffer stock held for brewery canning-line call-off',
+        'Scheduled repeat deliveries coordinated to brewery canning runs',
       ],
       productId: 'brewery-can-carriers',
     },
@@ -488,13 +488,13 @@ window.ENCORE_DATA = {
         { label: 'Recyclability', value: 'Plastic-Free' },
       ],
       challenge:
-        'Fragmented sourcing across separate box, pouch, and carton suppliers caused inconsistent brand colours, extra admin overhead, and slow manual fulfilment in DTC warehouses.',
+        'Fragmented sourcing across separate box, pouch, and carton suppliers caused inconsistent brand colours, extra admin overhead, and slow manual fulfilment in DTC packing operations.',
       solution:
         'Consolidated primary mono-material pouches, shelf-ready retail cartons, and self-locking corrugated DTC mailers under one unified Encore Supplies specification with shared Pantone tolerances and crash-lock geometry.',
       deliverables: [
         'Unified Delta-E colour governance across pouches, cartons & mailers',
         'Crash-lock mailers with built-in tear strip & dual return adhesive',
-        'Single consolidated account management & call-off inventory',
+        'Single consolidated account management & scheduled replenishment',
       ],
       productId: 'dtc-corrugated-mailer',
     },

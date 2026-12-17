@@ -453,7 +453,7 @@
       ? 'Dedicated Mill Allocation & Automated Production Line'
       : isBoutique
       ? 'Short-Run Precision Tooling & Dieline Proofing'
-      : 'High-Speed Offset / Rotary Production + UK Call-Off Available';
+      : 'High-Speed Offset / Rotary Production + Direct Pallet Freight';
 
     const finishesCount = selectedFinishes.size;
     const filesSegment =
