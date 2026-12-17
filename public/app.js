@@ -104,6 +104,11 @@
         ? DATA.products
         : DATA.products.filter((p) => p.category === activeCategory);
 
+    const catalogCount = document.getElementById('catalog-count');
+    if (catalogCount) {
+      catalogCount.textContent = `${filtered.length} of ${DATA.products.length} formats`;
+    }
+
     catalogGrid.innerHTML = filtered
       .map(
         (p) => `
@@ -545,6 +550,49 @@
   }
 
   /* ------------------------------------------------------------------------
+     SCROLL PROGRESS HAIRLINE & SUBTLE CARD SPOTLIGHT
+     ------------------------------------------------------------------------ */
+  function initScrollProgress() {
+    const bar = document.getElementById('scroll-progress-bar');
+    if (!bar) return;
+    let ticking = false;
+    const update = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = scrollable > 0 ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100)) : 0;
+      bar.style.width = `${pct.toFixed(1)}%`;
+      ticking = false;
+    };
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          window.requestAnimationFrame(update);
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
+    update();
+  }
+
+  function initSpotlight() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+    document.addEventListener(
+      'pointermove',
+      (e) => {
+        const card = e.target.closest('.product-card, .contact-channel-card');
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      },
+      { passive: true }
+    );
+  }
+
+  /* ------------------------------------------------------------------------
      INITIALIZE APPLICATION
      ------------------------------------------------------------------------ */
   renderHeroHighlights();
@@ -558,4 +606,6 @@
   renderFinishChips();
   updateLiveBriefLinks();
   initReveals();
+  initScrollProgress();
+  initSpotlight();
 })();

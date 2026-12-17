@@ -12,12 +12,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
     <!-- ================= HEADER ================= -->
     <header class="site-header">
       <div class="container header-inner">
@@ -69,6 +70,9 @@
           </button>
         </div>
       </div>
+      <div class="scroll-progress-track" aria-hidden="true">
+        <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+      </div>
     </header>
 
     <div class="mobile-drawer" id="mobile-drawer">
@@ -83,23 +87,23 @@
       </button>
     </div>
 
-    <main id="top">
+    <main id="main-content">
       <!-- ================= HERO ================= -->
-      <section class="hero surface-grain">
+      <section class="hero surface-grain" id="top">
         <div class="container hero-grid">
           <div class="hero-copy">
-            <span class="eyebrow">UK &amp; Global Packaging Production Partner</span>
-            <h1 class="hero-title">
+            <span class="eyebrow" data-enter="1">UK &amp; Global Packaging Production Partner</span>
+            <h1 class="hero-title" data-enter="2">
               Any format.<br />
               Any volume.<br />
               <span class="accent-word">Engineered to ship.</span>
             </h1>
-            <p class="hero-lead">
+            <p class="hero-lead" data-enter="3">
               From 500-unit boutique runs to 10,000,000+ conglomerate contracts — Encore Supplies
               delivers precision-engineered packaging across spirits, brewing, ready meals,
               chocolates, retail FMCG, and DTC e-commerce under one roof.
             </p>
-            <div class="hero-cta-row">
+            <div class="hero-cta-row" data-enter="4">
               <a href="#studio" class="btn btn-primary" id="hero-explore-btn">
                 Explore Packaging Studio ↓
               </a>
@@ -112,7 +116,7 @@
                 Reach Out / Request Sample Pack
               </button>
             </div>
-            <div class="hero-metrics">
+            <div class="hero-metrics" data-enter="5">
               <div>
                 <div class="hero-metric-val">500 → 10M+</div>
                 <div class="hero-metric-label">Unit Production Range</div>
@@ -128,7 +132,7 @@
             </div>
           </div>
 
-          <div class="hero-visual-panel">
+          <div class="hero-visual-panel" data-enter="4">
             <div class="hero-image-frame">
               <img
                 src="/images/hero-packaging.jpg"
@@ -136,10 +140,6 @@
                 width="1408"
                 height="768"
               />
-              <div class="hero-frame-caption">
-                <span>Structural Architecture · Multi-Substrate Precision</span>
-                <span class="caption-tag">MOQ 500 TO ENTERPRISE</span>
-              </div>
             </div>
             <div class="hero-selector-strip" id="hero-selector-strip"></div>
           </div>
@@ -189,7 +189,10 @@
             </button>
           </div>
 
-          <div class="catalog-filters" id="catalog-filters" role="tablist" aria-label="Filter packaging by sector"></div>
+          <div class="catalog-toolbar">
+            <div class="catalog-filters" id="catalog-filters" role="tablist" aria-label="Filter packaging by sector"></div>
+            <span class="catalog-count" id="catalog-count" aria-live="polite">12 of 12 formats</span>
+          </div>
 
           <div class="catalog-grid" id="catalog-grid"></div>
 

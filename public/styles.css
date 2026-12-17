@@ -8,28 +8,28 @@
 :root {
   --bg-obsidian: #0b0c0e;
   --bg-surface: #121418;
-  --bg-elevated: #191c22;
+  --bg-elevated: #1a1d24;
   --bg-alabaster: #f4f2ec;
   --bg-stone: #e8e4da;
   --bg-paper: #fbfaf7;
 
   --ink-light: #f4f2ec;
-  --ink-muted: #9aa1ab;
-  --ink-dim: #6c737d;
+  --ink-muted: #a6adb8;
+  --ink-dim: #8a929d;
   --ink-dark: #111317;
-  --ink-dark-muted: #4d535e;
+  --ink-dark-muted: #484e59;
 
   --copper: #c97e4b;
-  --copper-bright: #e09866;
-  --copper-deep: #9c5b30;
+  --copper-bright: #e49b68;
+  --copper-deep: #9a592e;
   --copper-tint: rgba(201, 126, 75, 0.14);
 
   --line-dark: rgba(244, 242, 236, 0.1);
-  --line-dark-strong: rgba(244, 242, 236, 0.2);
+  --line-dark-strong: rgba(244, 242, 236, 0.22);
   --line-light: rgba(17, 19, 23, 0.12);
   --line-light-strong: rgba(17, 19, 23, 0.24);
 
-  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Syne', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
@@ -88,6 +88,34 @@ textarea {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+/* TasteCheck Accessibility: Unmistakable Keyboard Focus & Skip Link */
+:focus-visible {
+  outline: 2px solid var(--copper-bright);
+  outline-offset: 3px;
+}
+
+.section-light :focus-visible {
+  outline-color: var(--copper-deep);
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 300;
+  background: var(--copper);
+  color: #0b0c0e;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 12px 18px;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 14px;
 }
 
 /* Subtle tactile material noise layer for surface depth */
@@ -155,9 +183,10 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.032em;
+  font-weight: 700;
+  letter-spacing: -0.03em;
   line-height: 1.05;
+  text-wrap: balance;
 }
 
 /* Buttons */
@@ -1922,5 +1951,196 @@ h4 {
 
   .process-step:not(:first-child) {
     padding-left: 0;
+  }
+}
+
+/* ==========================================================================
+   FRONTEND-DESIGN-TOOLKIT ELEVATIONS
+   (Orchestrated Entrance, Scroll Gauge, Nav Underline Draw, Spotlight, A11y)
+   ========================================================================== */
+
+/* Header Scroll Progress Hairline */
+.scroll-progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: transparent;
+  pointer-events: none;
+}
+
+.scroll-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--copper-deep), var(--copper-bright));
+  transform-origin: left center;
+  transition: width 0.08s linear;
+}
+
+/* Primary Nav Copper Underline Draw (taste-skill quiet micro-interaction) */
+.primary-nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 1.5px;
+  background: var(--copper-bright);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s var(--ease-out);
+}
+
+.primary-nav a:hover::after,
+.primary-nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Hero Owns Viewport 1 Cleanly + Orchestrated Staggered Entrance */
+.hero {
+  min-height: calc(100svh - 76px);
+  display: flex;
+  align-items: center;
+}
+
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+[data-enter] {
+  animation: heroEnter 0.72s var(--ease-out) both;
+}
+
+[data-enter='1'] {
+  animation-delay: 0.04s;
+}
+[data-enter='2'] {
+  animation-delay: 0.12s;
+}
+[data-enter='3'] {
+  animation-delay: 0.2s;
+}
+[data-enter='4'] {
+  animation-delay: 0.28s;
+}
+[data-enter='5'] {
+  animation-delay: 0.36s;
+}
+
+/* Catalog Toolbar + Live Format Count */
+.catalog-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding-bottom: 24px;
+  margin-bottom: 36px;
+  border-bottom: 1px solid var(--line-light);
+}
+
+.catalog-toolbar .catalog-filters {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: none;
+}
+
+.catalog-count {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-dark-muted);
+  white-space: nowrap;
+}
+
+/* Subtle Pointer-Tracked Spotlight Sheen (21st.dev + taste-skill restraint) */
+.product-card,
+.contact-channel-card {
+  position: relative;
+}
+
+.product-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(201, 126, 75, 0.11),
+    transparent 62%
+  );
+  transition: opacity 0.3s ease;
+}
+
+.product-card:hover::after {
+  opacity: 1;
+}
+
+.contact-channel-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(228, 155, 104, 0.12),
+    transparent 62%
+  );
+  transition: opacity 0.3s ease;
+}
+
+.contact-channel-card:hover::after {
+  opacity: 1;
+}
+
+/* TasteCheck Touch Ergonomics (>= 44px tap targets) & Ultra-Narrow 320px Reflow */
+@media (max-width: 820px) {
+  .filter-tab,
+  .finish-chip,
+  .drawer-close-btn,
+  .mobile-menu-btn {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-title {
+    font-size: 2.25rem;
+  }
+  .btn {
+    padding: 13px 18px;
+    font-size: 0.86rem;
+    white-space: normal;
+  }
+}
+
+/* TasteCheck Reduced Motion Compliance */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
