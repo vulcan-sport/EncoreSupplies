@@ -268,8 +268,8 @@
                     <div class="scale-spec-val" id="scale-pathway"></div>
                   </div>
                   <div>
-                    <div class="scale-spec-label">Typical Turnaround</div>
-                    <div class="scale-spec-val" id="scale-leadtime"></div>
+                    <div class="scale-spec-label">Proofing &amp; Artwork</div>
+                    <div class="scale-spec-val" id="scale-proofing"></div>
                   </div>
                   <div>
                     <div class="scale-spec-label">Tooling Model</div>
@@ -333,23 +333,23 @@
             <div class="section-header-left">
               <span class="eyebrow">Turnkey Execution</span>
               <h2 class="section-title">
-                One technical partner from blank CAD file to palletised delivery.
+                One technical partner from structural dieline to palletised delivery.
               </h2>
               <p class="section-subtitle">
-                You bring the product and commercial ambition. We handle structural engineering,
-                material compliance, proofing, production management, and on-time replenishment.
+                Send your artwork PDFs, brand assets, or reference images. We handle structural CAD
+                dielines, material compliance, proofing, production management, and delivery.
               </p>
             </div>
           </div>
 
           <div class="process-grid">
             <article class="process-step reveal">
-              <span class="process-num">01 / CAD &amp; PROOFING</span>
+              <span class="process-num">01 / DIELINES &amp; CAD</span>
               <h3 class="process-title">Structural CAD &amp; Physical Samples</h3>
               <p class="process-desc">
-                Precision dielines engineered to your bottle, can, tray, or product dimensions —
-                validated with unprinted white samples and Pantone colour proofs before tooling
-                commits.
+                Precision CAD dielines and cutter guides tailored to your bottle, can, tray, or
+                product dimensions. Upload your artwork PDFs or reference images and we map them
+                cleanly onto print-ready templates before tooling commits.
               </p>
             </article>
             <article class="process-step reveal">
@@ -371,10 +371,10 @@
             </article>
             <article class="process-step reveal">
               <span class="process-num">04 / LOGISTICS</span>
-              <h3 class="process-title">UK &amp; Global JIT Replenishment</h3>
+              <h3 class="process-title">UK &amp; Global Replenishment</h3>
               <p class="process-desc">
-                Direct factory-to-line freight, bonded warehousing, and 48-hour pallet call-off
-                schedules so your bottling, canning, kitchen, or fulfilment lines never stop.
+                Direct factory-to-line freight, bonded warehousing, and flexible pallet call-off
+                schedules so your bottling, canning, kitchen, or fulfilment lines stay supplied.
               </p>
             </article>
           </div>
@@ -410,8 +410,8 @@
               Tell us what you are packing. We will engineer the rest.
             </h2>
             <p class="section-subtitle">
-              Speak directly with our packaging specialists for rapid pricing, structural CAD
-              guidance, or a curated physical sample pack sent to your desk.
+              Upload your artwork PDFs, brand logos, dielines, or reference images in our Spec
+              Builder, or speak directly with our packaging team for pricing and sample packs.
             </p>
             <div class="hero-cta-row" style="margin-top: 28px">
               <button
@@ -420,7 +420,7 @@
                 id="contact-open-drawer-btn"
                 data-open-drawer="general"
               >
-                Launch Spec &amp; Sample Builder →
+                Upload Specs / Request Quote →
               </button>
               <a
                 href="https://wa.me/447917016978?text=Hello%20Encore%20Supplies%2C%20I%20would%20like%20to%20discuss%20a%20packaging%20requirement."
@@ -435,7 +435,7 @@
 
           <div class="contact-channels">
             <a
-              href="mailto:anna.encorement@gmail.com?subject=Packaging%20Enquiry%20%E2%80%94%20Encore%20Supplies"
+              href="mailto:anna.encorement@gmail.com?subject=Packaging%20Enquiry%20-%20Encore%20Supplies"
               class="contact-channel-card"
             >
               <div>
@@ -460,8 +460,8 @@
               data-open-drawer="general"
             >
               <div>
-                <div class="channel-label">Physical Sample Kits &amp; NDA Briefs</div>
-                <div class="channel-value">Request Sample Pack (500 to 10M+ Runs)</div>
+                <div class="channel-label">Artwork Upload, Sample Kits &amp; NDA Briefs</div>
+                <div class="channel-value">Upload Design Specs or Request Samples</div>
               </div>
               <span class="channel-arrow">→</span>
             </button>
@@ -600,6 +600,34 @@
             <div class="chips-wrap" id="cfg-finishes"></div>
           </div>
 
+          <div class="field-group">
+            <label class="field-label" for="cfg-files">
+              Upload Design Specs, Artwork PDFs or Reference Images (Optional)
+            </label>
+            <div class="upload-dropzone" id="upload-dropzone" tabindex="0" role="button" aria-label="Upload packaging artwork PDFs, dielines, or reference images">
+              <input
+                type="file"
+                id="cfg-files"
+                class="upload-file-input"
+                multiple
+                accept=".pdf,.ai,.eps,.dxf,.svg,.png,.jpg,.jpeg,.webp"
+              />
+              <div class="upload-dropzone-content">
+                <span class="upload-icon" aria-hidden="true">↑</span>
+                <span class="upload-headline">Drop design files here or click to browse</span>
+                <span class="upload-sub">
+                  PDF, AI, EPS, DXF dielines, logos, or reference images (PNG / JPG)
+                </span>
+              </div>
+            </div>
+            <div class="upload-file-list" id="upload-file-list" aria-live="polite"></div>
+            <p class="upload-hint-note" id="upload-hint-note" hidden>
+              Selected files are itemized inside your brief below. When your email window opens,
+              drop these same files into the attachment bar before sending (or share them directly
+              in WhatsApp).
+            </p>
+          </div>
+
           <div class="form-row-2">
             <div class="field-group">
               <label class="field-label" for="cfg-name">Your Name</label>
@@ -623,12 +651,12 @@
 
           <div class="field-group">
             <label class="field-label" for="cfg-notes">
-              Dimensions, Product Details or Target Launch Date
+              Dimensions, Artwork Placement or Product Details
             </label>
             <textarea
               class="field-textarea"
               id="cfg-notes"
-              placeholder="Tell us what you are packing (e.g. 700ml glass whiskey bottle, 12-piece praline assortment, chilled 400g ready meal tray)..."
+              placeholder="Tell us what you are packing and any print/branding requirements (e.g. 700ml whiskey bottle, foil logo on front panel, 12-piece praline box)..."
             ></textarea>
           </div>
 

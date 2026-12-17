@@ -6,6 +6,7 @@
   let activeCaseIndex = 0;
   let activeScaleIndex = 1;
   let selectedFinishes = new Set(['Hot Copper / Gold Foil', '100% Plastic-Free / Compostable']);
+  let attachedFiles = []; // { id, name, size, ext, isImage, previewUrl }
 
   // DOM References
   const heroSelectorStrip = document.getElementById('hero-selector-strip');
@@ -16,7 +17,7 @@
   const scrubberDisplay = document.getElementById('scrubber-display');
   const scaleSummary = document.getElementById('scale-summary');
   const scalePathway = document.getElementById('scale-pathway');
-  const scaleLeadtime = document.getElementById('scale-leadtime');
+  const scaleProofing = document.getElementById('scale-proofing');
   const scaleTooling = document.getElementById('scale-tooling');
   const scaleLogistics = document.getElementById('scale-logistics');
   const scaleConfigureBtn = document.getElementById('scale-configure-btn');
@@ -39,6 +40,10 @@
   const cfgFormat = document.getElementById('cfg-format');
   const cfgVolume = document.getElementById('cfg-volume');
   const cfgFinishes = document.getElementById('cfg-finishes');
+  const cfgFilesInput = document.getElementById('cfg-files');
+  const uploadDropzone = document.getElementById('upload-dropzone');
+  const uploadFileList = document.getElementById('upload-file-list');
+  const uploadHintNote = document.getElementById('upload-hint-note');
   const cfgName = document.getElementById('cfg-name');
   const cfgCompany = document.getElementById('cfg-company');
   const cfgNotes = document.getElementById('cfg-notes');
@@ -58,6 +63,12 @@
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
+  }
+
+  function formatBytes(bytes) {
+    if (!Number.isFinite(bytes) || bytes <= 0) return '0 KB';
+    if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
   }
 
   /* ------------------------------------------------------------------------
@@ -123,7 +134,7 @@
             <h3 class="product-name">${escapeHtml(p.name)}</h3>
             <p class="product-desc">${escapeHtml(p.shortDesc)}</p>
             <div class="product-footer">
-              <span class="product-lead-time">Lead: ${escapeHtml(p.leadTime)}</span>
+              <span class="product-lead-time">${escapeHtml(p.specHighlight)}</span>
               <span class="product-action-label">Inspect &amp; Configure →</span>
             </div>
           </div>
@@ -157,7 +168,7 @@
     scrubberDisplay.textContent = current.unitsLabel;
     scaleSummary.textContent = current.summary;
     scalePathway.textContent = current.pathway;
-    scaleLeadtime.textContent = current.leadTime;
+    if (scaleProofing) scaleProofing.textContent = current.proofing;
     scaleTooling.textContent = current.tooling;
     scaleLogistics.textContent = `${current.qa}. ${current.logistics}.`;
     scaleConfigureBtn.textContent = `Configure a ${current.label} Brief →`;
@@ -190,7 +201,7 @@
     caseDossier.innerHTML = `
       <div class="case-media-col">
         <div class="case-media-wrap">
-          <img src="${escapeHtml(cs.image)}" alt="${escapeHtml(cs.title)}" loading="lazy" />
+          <img src="${escapeHtml(cs.image)}" alt="${escapeHtml(cs.title)}" />
           <span class="nda-stamp">${escapeHtml(cs.ndaCode)}</span>
         </div>
         <div class="case-metrics-bar">
@@ -223,7 +234,7 @@
           ${cs.deliverables.map((d) => `<li>${escapeHtml(d)}</li>`).join('')}
         </ul>
         <div class="case-cta-bar">
-          <span class="case-scale-note">Programme Capacity: ${escapeHtml(cs.scale)}</span>
+          <span class="case-scale-note">Programme Scope: ${escapeHtml(cs.scale)}</span>
           <button type="button" class="btn btn-dark btn-sm" data-open-drawer="${escapeHtml(cs.productId)}">
             Request Similar Programme Spec →
           </button>
@@ -233,7 +244,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. CLIENT REVIEWS (ANONYMIZED EXECUTIVE TESTIMONIALS)
+     5. CLIENT REVIEWS (ANONYMIZED MID-TIER TESTIMONIALS)
      ------------------------------------------------------------------------ */
   function renderTestimonials() {
     testimonialsGrid.innerHTML = DATA.testimonials
@@ -256,7 +267,83 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. SLIDE-OVER SPEC INSPECTOR & BRIEF CONFIGURATOR
+     6. ARTWORK & DESIGN SPEC FILE UPLOAD MANAGER
+     ------------------------------------------------------------------------ */
+  function addDesignFiles(fileList) {
+    if (!fileList || fileList.length === 0) return;
+
+    Array.from(fileList).forEach((file) => {
+      const alreadyAdded = attachedFiles.some(
+        (f) => f.name === file.name && f.size === file.size
+      );
+      if (alreadyAdded) return;
+
+      const ext = (file.name.split('.').pop() || 'FILE').slice(0, 4).toUpperCase();
+      const isImage = file.type.startsWith('image/');
+      const previewUrl = isImage ? URL.createObjectURL(file) : null;
+
+      attachedFiles.push({
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+        name: file.name,
+        size: file.size,
+        ext,
+        isImage,
+        previewUrl,
+      });
+    });
+
+    renderAttachedFiles();
+    updateLiveBriefLinks();
+  }
+
+  function removeDesignFile(fileId) {
+    const target = attachedFiles.find((f) => f.id === fileId);
+    if (target && target.previewUrl) {
+      URL.revokeObjectURL(target.previewUrl);
+    }
+    attachedFiles = attachedFiles.filter((f) => f.id !== fileId);
+    renderAttachedFiles();
+    updateLiveBriefLinks();
+  }
+
+  function renderAttachedFiles() {
+    if (!uploadFileList) return;
+
+    uploadFileList.innerHTML = attachedFiles
+      .map(
+        (f) => `
+        <div class="upload-file-chip">
+          <div class="upload-file-left">
+            ${
+              f.isImage && f.previewUrl
+                ? `<img class="upload-thumb" src="${f.previewUrl}" alt="${escapeHtml(f.name)}" />`
+                : `<span class="upload-file-badge">${escapeHtml(f.ext)}</span>`
+            }
+            <div class="upload-file-meta">
+              <span class="upload-file-name">${escapeHtml(f.name)}</span>
+              <span class="upload-file-size">${escapeHtml(formatBytes(f.size))}</span>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="upload-remove-btn"
+            data-remove-file="${escapeHtml(f.id)}"
+            aria-label="Remove ${escapeHtml(f.name)}"
+          >
+            ✕
+          </button>
+        </div>
+      `
+      )
+      .join('');
+
+    if (uploadHintNote) {
+      uploadHintNote.hidden = attachedFiles.length === 0;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     7. SLIDE-OVER SPEC INSPECTOR & BRIEF CONFIGURATOR
      ------------------------------------------------------------------------ */
   function populateFormatSelect() {
     const options = DATA.products
@@ -324,11 +411,13 @@
       selectedFinishes.size > 0 ? Array.from(selectedFinishes).join(', ') : 'Standard Production Finish';
     const name = cfgName.value.trim() || '[Not provided]';
     const company = cfgCompany.value.trim() || '[Confidential / Not provided]';
-    const notes = cfgNotes.value.trim() || 'Please advise on structural options, tooling, and unit pricing.';
-    const samplePack = cfgSamplePack.checked ? 'Yes — please arrange a physical sample & swatch kit' : 'No — quote & CAD spec only';
+    const notes = cfgNotes.value.trim() || 'Please advise on structural options, dielines, and unit pricing.';
+    const samplePack = cfgSamplePack.checked
+      ? 'Yes, please arrange a physical sample & swatch kit'
+      : 'No, quote & structural spec only';
 
-    return [
-      'ENCORE SUPPLIES — PACKAGING SPECIFICATION BRIEF',
+    const lines = [
+      'ENCORE SUPPLIES - PACKAGING SPECIFICATION BRIEF',
       '--------------------------------------------------',
       `Format: ${formatLabel}`,
       `Target Volume: ${volume}`,
@@ -337,9 +426,21 @@
       `Contact Name: ${name}`,
       `Company / Brand: ${company}`,
       `Project Notes: ${notes}`,
-      '--------------------------------------------------',
-      'Submitted via Encore Supplies Packaging Studio',
-    ].join('\n');
+    ];
+
+    if (attachedFiles.length > 0) {
+      lines.push('');
+      lines.push(`Design Specs / Artwork Files (${attachedFiles.length}):`);
+      attachedFiles.forEach((f) => {
+        lines.push(`- ${f.name} (${formatBytes(f.size)})`);
+      });
+      lines.push('[Note: Please attach the design files listed above before sending]');
+    }
+
+    lines.push('--------------------------------------------------');
+    lines.push('Submitted via Encore Supplies Packaging Studio');
+
+    return lines.join('\n');
   }
 
   function updateLiveBriefLinks() {
@@ -351,18 +452,23 @@
     const routingTier = isEnterprise
       ? 'Dedicated Mill Allocation & Automated Production Line'
       : isBoutique
-      ? 'Short-Run Precision Tooling & Fast-Turnaround Proofing'
+      ? 'Short-Run Precision Tooling & Dieline Proofing'
       : 'High-Speed Offset / Rotary Production + UK Call-Off Available';
 
     const finishesCount = selectedFinishes.size;
+    const filesSegment =
+      attachedFiles.length > 0
+        ? ` · ${attachedFiles.length} design spec file${attachedFiles.length === 1 ? '' : 's'} queued.`
+        : '';
+
     cfgLiveSummary.textContent = `Format: ${
       cfgFormat.value === 'general' ? 'Custom Multi-Format Programme' : product.name
     } · Volume: ${volume} · Routing: ${routingTier} · ${finishesCount} finish/compliance spec${
       finishesCount === 1 ? '' : 's'
-    } selected.${cfgSamplePack.checked ? ' Physical sample pack included.' : ''}`;
+    } selected.${cfgSamplePack.checked ? ' Physical sample pack included.' : ''}${filesSegment}`;
 
     const briefBody = buildBriefText();
-    const subject = `Packaging Brief (${volume}) — ${
+    const subject = `Packaging Brief (${volume}) - ${
       cfgFormat.value === 'general' ? 'Custom Requirement' : product.name
     }`;
 
@@ -410,6 +516,14 @@
     if (drawerTrigger) {
       e.preventDefault();
       openSpecDrawer(drawerTrigger.getAttribute('data-open-drawer'));
+      return;
+    }
+
+    // Remove uploaded design file
+    const removeFileBtn = e.target.closest('[data-remove-file]');
+    if (removeFileBtn) {
+      e.preventDefault();
+      removeDesignFile(removeFileBtn.getAttribute('data-remove-file'));
       return;
     }
 
@@ -462,6 +576,45 @@
       return;
     }
   });
+
+  // Design File Input & Drag-and-Drop
+  if (cfgFilesInput) {
+    cfgFilesInput.addEventListener('change', (e) => {
+      addDesignFiles(e.target.files);
+      cfgFilesInput.value = '';
+    });
+  }
+
+  if (uploadDropzone) {
+    ['dragenter', 'dragover'].forEach((evtName) => {
+      uploadDropzone.addEventListener(evtName, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        uploadDropzone.classList.add('dragover');
+      });
+    });
+
+    ['dragleave', 'drop'].forEach((evtName) => {
+      uploadDropzone.addEventListener(evtName, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        uploadDropzone.classList.remove('dragover');
+      });
+    });
+
+    uploadDropzone.addEventListener('drop', (e) => {
+      if (e.dataTransfer && e.dataTransfer.files) {
+        addDesignFiles(e.dataTransfer.files);
+      }
+    });
+
+    uploadDropzone.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && cfgFilesInput) {
+        e.preventDefault();
+        cfgFilesInput.click();
+      }
+    });
+  }
 
   // Keyboard support for product cards & Escape to close drawer
   document.addEventListener('keydown', (e) => {
@@ -604,6 +757,7 @@
   renderTestimonials();
   populateFormatSelect();
   renderFinishChips();
+  renderAttachedFiles();
   updateLiveBriefLinks();
   initReveals();
   initScrollProgress();
