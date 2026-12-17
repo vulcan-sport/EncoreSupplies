@@ -19,7 +19,7 @@ app.use((req, res, next) => {
 
 const publicDir = path.join(__dirname, 'public');
 
-// Cache static assets aggressively, keep HTML fresh
+// Cache static images long-term, always revalidate HTML/JS/CSS so deploys never mix stale bundles
 app.use(
   '/images',
   express.static(path.join(publicDir, 'images'), {
@@ -30,10 +30,14 @@ app.use(
 
 app.use(
   express.static(publicDir, {
-    maxAge: '1h',
+    etag: true,
     setHeaders: (res, filePath) => {
-      if (filePath.endsWith('.html')) {
-        res.setHeader('Cache-Control', 'no-cache');
+      if (
+        filePath.endsWith('.html') ||
+        filePath.endsWith('.js') ||
+        filePath.endsWith('.css')
+      ) {
+        res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
       }
     },
   })
@@ -44,6 +48,7 @@ app.get('/healthz', (_req, res) => {
 });
 
 app.get('*', (_req, res) => {
+  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
   res.sendFile(path.join(publicDir, 'index.html'));
 });
 

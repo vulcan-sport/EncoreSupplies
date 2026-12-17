@@ -748,18 +748,26 @@
   /* ------------------------------------------------------------------------
      INITIALIZE APPLICATION
      ------------------------------------------------------------------------ */
-  renderHeroHighlights();
-  renderCatalogFilters();
-  renderCatalogGrid();
-  renderScaleEngine();
-  renderCaseTabs();
-  renderCaseDossier();
-  renderTestimonials();
-  populateFormatSelect();
-  renderFinishChips();
-  renderAttachedFiles();
-  updateLiveBriefLinks();
-  initReveals();
-  initScrollProgress();
-  initSpotlight();
+  [
+    renderHeroHighlights,
+    renderCatalogFilters,
+    renderCatalogGrid,
+    renderScaleEngine,
+    renderCaseTabs,
+    renderCaseDossier,
+    renderTestimonials,
+    populateFormatSelect,
+    renderFinishChips,
+    renderAttachedFiles,
+    updateLiveBriefLinks,
+    initReveals,
+    initScrollProgress,
+    initSpotlight,
+  ].forEach((fn) => {
+    try {
+      fn();
+    } catch (err) {
+      console.error('Encore Supplies init error:', err);
+    }
+  });
 })();
