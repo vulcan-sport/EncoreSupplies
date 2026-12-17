@@ -109,7 +109,7 @@
         (p) => `
         <article class="product-card" tabindex="0" role="button" data-open-drawer="${escapeHtml(p.id)}" aria-label="Inspect ${escapeHtml(p.name)}">
           <div class="product-media">
-            <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy" width="800" height="600" />
+            <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" width="800" height="600" />
             <span class="product-code-tag">${escapeHtml(p.code)}</span>
             <span class="product-moq-tag">MOQ ${escapeHtml(p.moq)}</span>
           </div>
@@ -361,7 +361,7 @@
       cfgFormat.value === 'general' ? 'Custom Requirement' : product.name
     }`;
 
-    btnSendEmail.href = `mailto:${encodeURIComponent(DATA.contact.email)}?subject=${encodeURIComponent(
+    btnSendEmail.href = `mailto:${DATA.contact.email}?subject=${encodeURIComponent(
       subject
     )}&body=${encodeURIComponent(briefBody)}`;
 
@@ -538,7 +538,7 @@
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.02, rootMargin: '0px 0px -10px 0px' }
     );
 
     revealEls.forEach((el) => observer.observe(el));

@@ -799,6 +799,8 @@ h4 {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: gap 0.25s var(--ease-out), color 0.2s ease;
 }
 
