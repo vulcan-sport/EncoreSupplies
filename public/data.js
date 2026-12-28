@@ -299,7 +299,7 @@ window.ENCORE_DATA = {
         { label: 'Structure', value: '3-piece stepped shoulder-neck or telescopic lift lid' },
         { label: 'Reveal Tolerance', value: 'Precision 0.3mm lid-slide pneumatic fit' },
         { label: 'Glass Compatibility', value: 'Dropper bottles, jars, decanters & fragrance flacons' },
-        { label: 'Minimum Run', value: '500 units per SKU with multi-SKU print sharing' },
+        { label: 'Minimum Run', value: 'Confirm for the exact specification, supplier, site and quote' },
       ],
     },
     {

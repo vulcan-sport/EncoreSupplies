@@ -362,7 +362,7 @@
     drawerImg.src = product.image;
     drawerImg.alt = product.name;
     drawerDesc.textContent = product.shortDesc;
-    drawerCompliance.textContent = product.compliance;
+    drawerCompliance.textContent = `Illustrative requirements only · ${product.moq}. ${product.compliance}`;
 
     drawerSpecsList.innerHTML = product.specs
       .map(
