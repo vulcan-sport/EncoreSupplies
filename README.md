@@ -1,6 +1,6 @@
-# Encore Supplies — Packaging Production & Supply Website
+# Encore Supplies — Packaging Sourcing & Specification Website
 
-Production web application for **Encore Supplies**, showcasing engineered packaging formats across spirits, wine & beer, chocolates & confectionery, chilled ready meals, retail FMCG, and DTC e-commerce (from 500 units to 10M+ enterprise runs).
+Web application for **Encore Supplies**, a packaging sourcing and specification intermediary. The catalogue and hypothetical briefs help buyers define requirements; they are not confirmed supplier offers, production capacity, certifications, customer evidence or completed deliveries. MOQ, supplier, site, drawing, sample, tooling, tests, certificates, freight responsibility and landed price must be confirmed for each SKU and quote.
 
 ## Local Development
 

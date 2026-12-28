@@ -37,30 +37,31 @@ spacing:
 # Encore Supplies — DESIGN.md
 
 ## 1. Overview
-High-authority industrial luxury web presence for **Encore Supplies**, an end-to-end packaging production and supply partner serving boutique launches (500 units) through global conglomerates (10M+ units). The interface combines Swiss structural precision with tactile materiality (matte paperboard, basalt stone, brushed copper foil).
+High-authority industrial luxury web presence for **Encore Supplies**, a packaging sourcing and specification intermediary. The interface helps a buyer define a brief and understand supplier-, site-, SKU- and quote-specific evidence gates; it must not imply owned production, verified capacity, certification, past delivery or customer outcomes. The visual language combines Swiss structural precision with tactile materiality (matte paperboard, basalt stone, brushed copper foil).
 
 ## 2. Color System
-- **Alternating Rhythm**: Deep Obsidian Carbon (`#0B0C0E`) hero, scale engine, engineering pipeline, and contact band alternating with crisp Alabaster (`#F4F2EC`) Packaging Studio, Confidential Programmes, and Client Reviews sections.
+- **Alternating Rhythm**: Deep Obsidian Carbon (`#0B0C0E`) hero, quantity-planning tool, evidence process, and contact band alternating with crisp Alabaster (`#F4F2EC`) Packaging Studio and Hypothetical Briefs sections.
 - **Signature Metallic Accent**: Brushed Copper (`#C97E4B` / `#E49B68` on dark, `#9A592E` on light) used sparingly for eyebrows, active scale indicators, primary CTAs, focus rings, and hairline progress telemetry.
 - **WCAG AA+ Legibility**: All secondary dark-surface text remains at or above `#8A929D` on `#0B0C0E` (>6:1 contrast).
 
 ## 3. Typography
 - **Display (`Syne`)**: Distinct wide architectural display font for `h1`–`h3` and brand wordmark; applies `text-wrap: balance` and tight tracking (`-0.03em` to `-0.04em`).
 - **UI & Editorial Body (`Plus Jakarta Sans`)**: Clean geometric readability at `15px–18px` with `1.62–1.68` line-height.
-- **Technical Specs (`JetBrains Mono`)**: Used strictly for product codes (`ENC-01`), MOQs, tolerances, NDA classifications, and certifications.
+- **Technical Specs (`JetBrains Mono`)**: Used for product codes (`ENC-01`), buyer targets, illustrative tolerances, and evidence-gate labels. Never format an unverified certification or MOQ as an established fact.
 
 ## 4. Spatial Composition & Photography
 - Equal left/right container edges (`1360px` max, fluid gutters).
 - Hero owns the first viewport cleanly (`min-height: calc(100svh - 76px)`) with unobstructed full-bleed studio photography (no floating text clutter plastered over hero imagery).
-- Studio product photography drives every card and case dossier on cohesive dark basalt grounds.
+- Studio product photography drives every card and hypothetical brief on cohesive dark basalt grounds.
 
 ## 5. Motion & Micro-Interactions
 - **Orchestrated Hero Entrance**: Single staggered load reveal (`[data-enter]`) on initial page load.
-- **Dealt Interactive Moments**: (1) Interactive 500 → 10M+ Production Scale Engine scrubber; (2) Slide-over Spec Inspector & Live Brief Configurator with dynamic routing calculation and direct email/WhatsApp dispatch.
+- **Dealt Interactive Moments**: (1) Interactive buyer quantity-planning scrubber; (2) Slide-over Spec Inspector & Live Brief Configurator with dynamic requirement routing and direct email/WhatsApp draft generation.
 - **Quiet Physical Feedback**: Linked cards lift `3px` with subtle pointer spotlight sheen; photography scales `1.03` inside overflow-hidden frames; primary nav links draw copper underlines on hover; scroll progress hairline tracks depth.
 - **Accessibility**: All motion honors `@media (prefers-reduced-motion: reduce)`.
 
 ## 6. Do's and Don'ts
-- **Do** preserve strict NDA confidentiality framing across all case dossiers and client reviews.
+- **Do** label every synthetic example as hypothetical and every supplier capability as requiring named-site, SKU and quote evidence.
+- **Don't** publish testimonials, invented clients, NDA codes, completed-programme framing, generic certifications, capacity, MOQ, multi-site, SLA or delivery claims without the required primary evidence.
 - **Do** maintain ≥44px touch targets on interactive controls and crisp `:focus-visible` copper outlines.
 - **Don't** introduce purple/neon glows, gradient text fills, grid-line backgrounds, over-nested cards, or overlay text boxes cluttering hero photography.
