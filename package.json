@@ -1,7 +1,7 @@
 {
   "name": "encore-supplies",
   "version": "1.0.0",
-  "description": "Encore Supplies — Engineered Packaging Production & Supply Systems",
+  "description": "Encore Supplies — Packaging Sourcing & Specification Coordination",
   "private": true,
   "scripts": {
     "start": "node server.js",

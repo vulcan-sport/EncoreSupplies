@@ -24,7 +24,6 @@
 
   const caseTabs = document.getElementById('case-tabs');
   const caseDossier = document.getElementById('case-dossier');
-  const testimonialsGrid = document.getElementById('testimonials-grid');
 
   // Drawer DOM
   const drawerBackdrop = document.getElementById('drawer-backdrop');
@@ -127,7 +126,7 @@
           <div class="product-media">
             <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" width="800" height="600" />
             <span class="product-code-tag">${escapeHtml(p.code)}</span>
-            <span class="product-moq-tag">MOQ ${escapeHtml(p.moq)}</span>
+            <span class="product-moq-tag">${escapeHtml(p.moq)}</span>
           </div>
           <div class="product-body">
             <span class="product-sector">${escapeHtml(p.sectorTag)}</span>
@@ -175,7 +174,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. CONFIDENTIAL CASE PROGRAMMES
+     4. HYPOTHETICAL SPECIFICATION BRIEFS
      ------------------------------------------------------------------------ */
   function renderCaseTabs() {
     caseTabs.innerHTML = DATA.caseStudies
@@ -188,7 +187,7 @@
           aria-selected="${idx === activeCaseIndex}"
           data-case-index="${idx}"
         >
-          <span class="case-tab-num">${escapeHtml(cs.index)} / NDA</span>
+          <span class="case-tab-num">${escapeHtml(cs.index)} / EXAMPLE</span>
           <span class="case-tab-sector">${escapeHtml(cs.sector)}</span>
         </button>
       `
@@ -234,36 +233,13 @@
           ${cs.deliverables.map((d) => `<li>${escapeHtml(d)}</li>`).join('')}
         </ul>
         <div class="case-cta-bar">
-          <span class="case-scale-note">Programme Scope: ${escapeHtml(cs.scale)}</span>
+          <span class="case-scale-note">Brief scope: ${escapeHtml(cs.scale)}</span>
           <button type="button" class="btn btn-dark btn-sm" data-open-drawer="${escapeHtml(cs.productId)}">
-            Request Similar Programme Spec →
+             Start a supplier-specific brief →
           </button>
         </div>
       </div>
     `;
-  }
-
-  /* ------------------------------------------------------------------------
-     5. CLIENT REVIEWS (ANONYMIZED MID-TIER TESTIMONIALS)
-     ------------------------------------------------------------------------ */
-  function renderTestimonials() {
-    testimonialsGrid.innerHTML = DATA.testimonials
-      .map(
-        (t) => `
-        <article class="testimonial-card reveal">
-          <div>
-            <div class="testimonial-quote-mark" aria-hidden="true">“</div>
-            <p class="testimonial-text">${escapeHtml(t.quote)}</p>
-          </div>
-          <div class="testimonial-meta">
-            <span class="testimonial-role">${escapeHtml(t.role)}</span>
-            <span class="testimonial-company">${escapeHtml(t.company)}</span>
-            <span class="testimonial-programme">${escapeHtml(t.programme)}</span>
-          </div>
-        </article>
-      `
-      )
-      .join('');
   }
 
   /* ------------------------------------------------------------------------
@@ -380,13 +356,13 @@
       DATA.products.find((p) => p.id === productId) || DATA.products[DATA.products.length - 1];
 
     drawerCode.textContent =
-      productId === 'general' ? 'ENCORE SPEC BUILDER · NDA PROTECTED' : `${product.code} · ${product.sectorTag}`;
+      productId === 'general' ? 'ENCORE SPEC BUILDER · CONFIDENTIALITY TERMS TO AGREE' : `${product.code} · ${product.sectorTag}`;
     drawerTitle.textContent =
       productId === 'general' ? 'Configure Custom Packaging Brief' : product.name;
     drawerImg.src = product.image;
     drawerImg.alt = product.name;
     drawerDesc.textContent = product.shortDesc;
-    drawerCompliance.textContent = product.compliance;
+    drawerCompliance.textContent = `Illustrative requirements only · ${product.moq}. ${product.compliance}`;
 
     drawerSpecsList.innerHTML = product.specs
       .map(
@@ -450,10 +426,10 @@
     const isBoutique = volume.includes('500');
 
     const routingTier = isEnterprise
-      ? 'Dedicated Mill Allocation & Automated Production Line'
+      ? 'Capacity, resilience and multi-site evidence RFP'
       : isBoutique
-      ? 'Short-Run Precision Tooling & Dieline Proofing'
-      : 'High-Speed Offset / Rotary Production + Direct Pallet Freight';
+      ? 'Short-run supplier, tooling and sample comparison'
+      : 'Matched supplier, site, tooling and landed-term comparison';
 
     const finishesCount = selectedFinishes.size;
     const filesSegment =
@@ -465,7 +441,7 @@
       cfgFormat.value === 'general' ? 'Custom Multi-Format Programme' : product.name
     } · Volume: ${volume} · Routing: ${routingTier} · ${finishesCount} finish/compliance spec${
       finishesCount === 1 ? '' : 's'
-    } selected.${cfgSamplePack.checked ? ' Physical sample pack included.' : ''}${filesSegment}`;
+    } selected.${cfgSamplePack.checked ? ' Physical sample requested; availability unconfirmed.' : ''}${filesSegment}`;
 
     const briefBody = buildBriefText();
     const subject = `Packaging Brief (${volume}) - ${
@@ -755,7 +731,6 @@
     renderScaleEngine,
     renderCaseTabs,
     renderCaseDossier,
-    renderTestimonials,
     populateFormatSelect,
     renderFinishChips,
     renderAttachedFiles,
